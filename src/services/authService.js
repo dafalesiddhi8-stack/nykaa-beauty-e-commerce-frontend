@@ -1,6 +1,7 @@
 // This service is responsible for all authentication-related API calls.
 // By centralizing these functions, we keep our components focused on the UI.
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 // This line defines the base URL for the backend API endpoints.
 // It's a constant variable that makes the code easier to maintain, as you only have to change the URL in one place.
 const API_URL = `${API_BASE_URL}/users`;
@@ -9,7 +10,7 @@ const API_URL = `${API_BASE_URL}/users`;
 /**
  * @description: Registers a new user with the backend API.
  * @param {string} email - The user's email address.
- * @param {string} password_hash - The user's password.
+ * @param {string} password - The user's password.
  * @returns {object} The response data from the API.
  */
 const register = async (email, password_hash) => {
@@ -17,7 +18,7 @@ const register = async (email, password_hash) => {
     try {
         // `fetch()` is a built-in browser API used to make network requests.
         // It's called with the full registration URL and an options object.
-        // http://localhost:3000/api/users/register
+        //"http://localhost:3000/api/users"
         const response = await fetch(`${API_URL}/register`, {
             // `method: "POST"` specifies that this is a POST request, used for creating a new resource (a new user).
             method: "POST",
@@ -30,10 +31,11 @@ const register = async (email, password_hash) => {
             // `JSON.stringify()` converts the JavaScript object `{ email, password }` into a JSON string.
             body: JSON.stringify({ email, password_hash }),
         });
-        // response={"email": "saniya@gmail.com"}
+
+        //response={"email":"dafalesiddhi8@gmail.com"}
+
         // `response.json()` parses the JSON response body from the server. It's an asynchronous operation.
-        // response.json() converts the json string into javascript object
-        const data = await response.json();  // data={email: "saniya@gmail.com", }
+        const data = await response.json(); // data={email:"dafalesiddhi8@gmail.com"}
         // `response.ok` is a boolean property that is `true` if the HTTP status code is in the 200-299 range.
         // If it's not `ok`, it means the request failed (e.g., 400 Bad Request, 409 Conflict, 500 Internal Server Error).
         if (!response.ok) {
@@ -51,6 +53,9 @@ const register = async (email, password_hash) => {
         throw error;
     }
 };
+
+
+
 // This asynchronous function handles user login. It's similar to `register`.
 /**
  * @description: Logs in a user and stores the token in local storage.
@@ -103,6 +108,7 @@ const login = async (email, password_hash) => {
         throw error;
     }
 };
+
 // This function handles user logout. It's a synchronous operation.
 /**
  * @description: Logs out the user by removing their data from local storage.
@@ -117,11 +123,11 @@ const logout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("accessToken");
 };
-// This object bundles all the authentication functions together.
+
 const authService = {
     register,
     login,
     logout
 }
-// export
+//export
 export default authService;
